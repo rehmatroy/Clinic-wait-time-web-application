@@ -48,11 +48,22 @@ body {
 }
 
 .clinic-name {
+  /* Reset default h1 browser styling — this is a heading for screen-reader
+     landmark navigation, but should look identical to the original label. */
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
   color: #4b5563;
   word-break: break-word;
+}
+
+/* Visible focus indicator for keyboard users (WCAG 2.4.7). Browser default
+   outline is sufficient on most elements, but is reinforced here since the
+   retry button has a custom background color that can reduce contrast of
+   default focus rings in some browsers. */
+.retry-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 .status-label {

@@ -12,6 +12,17 @@ import React from 'react';
  *   4. otherwise                   -> "{waitMinutes} minutes"
  */
 function WaitTimeCard({ clinicName, clinicStatus, waitMinutes }) {
+  // Build a single plain-language summary for assistive technology, so a
+  // screen reader user hears one clear sentence rather than piecing
+  // together separate label/value elements themselves.
+  const getSummaryText = () => {
+    if (clinicStatus === 'closed') return 'Clinic Closed.';
+    if (clinicStatus === 'no-data' || waitMinutes === null || waitMinutes === undefined) {
+      return 'Wait time currently unavailable.';
+    }
+    return `Estimated wait: ${waitMinutes} ${waitMinutes === 1 ? 'minute' : 'minutes'}.`;
+  };
+
   const renderContent = () => {
     if (clinicStatus === 'closed') {
       return (
@@ -43,8 +54,13 @@ function WaitTimeCard({ clinicName, clinicStatus, waitMinutes }) {
   };
 
   return (
-    <div className="status-card" role="status" aria-live="polite">
-      {clinicName && <p className="clinic-name">{clinicName}</p>}
+    <div
+      className="status-card"
+      role="status"
+      aria-live="polite"
+      aria-label={`${clinicName ? clinicName + '. ' : ''}${getSummaryText()}`}
+    >
+      {clinicName && <h1 className="clinic-name">{clinicName}</h1>}
       {renderContent()}
     </div>
   );
