@@ -29,6 +29,25 @@ body {
   justify-content: center;
   padding: 1.5rem;
 }
+.app-content {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  text-decoration: underline;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #15803d;
+  text-align: center;
+}
 
 /* The single card holds all the critical info, so it's guaranteed to be
    the first (and only) thing on screen — visible without scrolling

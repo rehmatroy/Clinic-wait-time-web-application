@@ -60,7 +60,7 @@ function WaitTimeCard({ clinicName, clinicStatus, waitMinutes }) {
       aria-live="polite"
       aria-label={`${clinicName ? clinicName + '. ' : ''}${getSummaryText()}`}
     >
-      {clinicName && <h1 className="clinic-name">{clinicName}</h1>}
+      {clinicName && <h2 className="clinic-name">{clinicName}</h2>}
       {renderContent()}
     </div>
   );

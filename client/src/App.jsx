@@ -31,19 +31,23 @@ function App() {
     loadWaitTime();
   }, [loadWaitTime]);
 
-  return (
+    return (
     <main className="app-container">
-      {status === STATUS.LOADING && <LoadingState />}
+      <div className="app-content">
+        <h1 className="app-title">Clinic Wait Time</h1>
 
-      {status === STATUS.ERROR && <ErrorState onRetry={loadWaitTime} />}
+        {status === STATUS.LOADING && <LoadingState />}
 
-      {status === STATUS.SUCCESS && data && (
-        <WaitTimeCard
-          clinicName={data.clinicName}
-          clinicStatus={data.clinicStatus}
-          waitMinutes={data.waitMinutes}
-        />
-      )}
+        {status === STATUS.ERROR && <ErrorState onRetry={loadWaitTime} />}
+
+        {status === STATUS.SUCCESS && data && (
+          <WaitTimeCard
+            clinicName={data.clinicName}
+            clinicStatus={data.clinicStatus}
+            waitMinutes={data.waitMinutes}
+          />
+        )}
+      </div>
     </main>
   );
 }
